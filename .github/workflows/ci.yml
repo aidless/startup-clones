@@ -12,6 +12,7 @@ concurrency:
 
 jobs:
   test:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -42,6 +43,7 @@ jobs:
         run: python scripts/polish_audit.py
 
   corpus:
+    timeout-minutes: 30
     # 全语料矩阵要 22 份真 10-K（164MB）。只在手动触发时抓取并比对基线，
     # 避免每次 PR 都去敲 SEC 的门。
     if: github.event_name == 'workflow_dispatch'
